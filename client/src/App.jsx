@@ -19,7 +19,8 @@ import Deliveryagent from './Pages/Deliveryagent'
 import Chooser from './Pages/Chooser'
 import Home from './Pages/AgrosellHome'
 import Helpline from './Pages/Helpline/Helpline'
-axios.defaults.baseURL = 'http://localhost:5000';
+import { API_BASE_URL } from './api'
+axios.defaults.baseURL = API_BASE_URL;
 axios.defaults.withCredentials = true;
 
 function App() {

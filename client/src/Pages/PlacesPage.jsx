@@ -15,7 +15,7 @@ export default function PlacesPage() {
     return () => clearTimeout(timer);
   }, []); 
   useEffect(() => {
-    axios.get('http://localhost:5000/user-places').then(({data}) => {
+    axios.get('/user-places').then(({data}) => {
       setPlaces(data);
     });
   }, []);

@@ -25,11 +25,14 @@ const {S3Client, PutObjectCommand} = require('@aws-sdk/client-s3');
 
 const mongoUrl = process.env.MONGO_URL;
 const jwtSecret = process.env.JWT_SECRET;
+const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:8000';
+const cookieOptions = process.env.NODE_ENV === 'production'
+  ? { httpOnly: true, secure: true, sameSite: 'none' }
+  : { httpOnly: true, sameSite: 'lax' };
 
 app.use(cors({
   credentials: true,
-  origin: ['http://localhost:8000'],
-
+  origin: frontendUrl,
 }));
 
 
@@ -80,7 +83,7 @@ app.post('/login', async (req,res) => {
           name:userDoc.name
         }, jwtSecret, {}, (err,token) => {
           if (err) throw err;
-          res.cookie('token', token).json(userDoc);
+          res.cookie('token', token, cookieOptions).json(userDoc);
         });
       } else {
         res.status(422).json('pass not ok');
@@ -106,7 +109,7 @@ app.post('/login', async (req,res) => {
 
 
   app.post('/logout',(req,res)=>{
-    res.cookie('token','').json(true);
+    res.cookie('token', '', {...cookieOptions, maxAge: 0}).json(true);
   })
 
   app.post('/upload-by-link', async (req,res) => {
@@ -254,12 +257,12 @@ app.post('/payment', async (req, res) => {
 
 async function startServer() {
   if (!mongoUrl) {
-    console.error('MONGO_URL must be set in api/.env');
+    console.error('MONGO_URL must be configured.');
     process.exitCode = 1;
     return;
   }
   if (!jwtSecret) {
-    console.error('JWT_SECRET must be set in api/.env');
+    console.error('JWT_SECRET must be configured.');
     process.exitCode = 1;
     return;
   }
@@ -273,8 +276,9 @@ async function startServer() {
   }
 
   console.log('MongoDB Connected');
-  app.listen(5000,()=>{
-    console.log('Server is running on port 5000');
+  const port = process.env.PORT || 5000;
+  app.listen(port,()=>{
+    console.log(`Server is running on port ${port}`);
   });
 }
 

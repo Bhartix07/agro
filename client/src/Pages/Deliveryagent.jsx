@@ -8,7 +8,7 @@ export default function Deliveryagent() {
   const [bookings, setBookings] = useState([]);
 
   useEffect(() => {
-    axios.get('http://localhost:5000/bookings').then(response => {
+    axios.get('/bookings').then(response => {
       setBookings(response.data);
     });
   }, []);

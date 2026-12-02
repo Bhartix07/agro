@@ -42,3 +42,17 @@ If `api/.env` does not exist, copy `api/.env.example` to `api/.env`; then set
 `MONGO_URL` and `JWT_SECRET`.
 Set `STRIPE_SECRET_KEY` to enable payments; the API can run without it, but the
 payment endpoint will return a configuration error. Keep `.env` files private.
+
+## Deploying to Render
+
+1. In Render, choose **New → Blueprint** and connect this repository. Render
+   reads `render.yaml` to create the API web service and static frontend.
+2. Provide `MONGO_URL` when prompted. Render generates `JWT_SECRET`.
+3. If Render assigns different service URLs, update `FRONTEND_URL` on the API
+   and `VITE_API_URL` on the frontend to match, then redeploy both services.
+4. `STRIPE_SECRET_KEY` is optional and can be added to the API service to enable
+   payments.
+
+The API uses the local `api/uploads` folder for uploaded images. Render's
+default filesystem is temporary, so newly uploaded files are not guaranteed to
+persist across redeploys.

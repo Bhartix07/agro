@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: bhartix07-agro-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm --prefix api ci
+    startCommand: npm --prefix api start
+    healthCheckPath: /test
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        value: https://bhartix07-agro-web.onrender.com
+
+  - type: web
+    name: bhartix07-agro-web
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://bhartix07-agro-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

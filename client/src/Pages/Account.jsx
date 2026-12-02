@@ -33,7 +33,7 @@ export default function AccountPage() {
   const role = localStorage.getItem("role");
 
   async function logout() {
-    await axios.post("http://localhost:5000/logout");
+    await axios.post("/logout");
     setRedirect("/");
     setUser(null);
   }

@@ -29,7 +29,7 @@ export default function IndexPage() {
     }
   };
   useEffect(() => {
-    axios.get('http://localhost:5000/places').then(response => {
+    axios.get('/places').then(response => {
       setPlaces(response.data);
     });
   }, []);

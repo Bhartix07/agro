@@ -12,7 +12,7 @@ export default function PlacePage() {
     if (!id) {
       return;
     }
-    axios.get(`http://localhost:5000/places/${id}`).then(response => {
+    axios.get(`/places/${id}`).then(response => {
       setPlace(response.data);
     });
   }, [id]);
