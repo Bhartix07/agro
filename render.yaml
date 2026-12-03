@@ -18,13 +18,13 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
-        value: gemini-4-hydrogen
+        value: gemini-2.5-flash
 
   - type: web
     name: bhartix07-agro-web
     runtime: static
     buildCommand: npm ci && npm run build
-    staticPublishPath: ./dist
+    staticPublishPath: ./client/dist
     envVars:
       - key: VITE_API_URL
         value: https://bhartix07-agro-api.onrender.com
