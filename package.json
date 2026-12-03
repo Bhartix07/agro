@@ -1,5 +1,6 @@
 {
   "scripts": {
+    "start": "npm --prefix api start",
     "dev": "concurrently --kill-others-on-fail --names api,client \"npm --prefix api run dev\" \"npm --prefix client run dev\"",
     "build": "npm --prefix client run build",
     "lint": "npm --prefix client run lint",
