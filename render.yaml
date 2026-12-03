@@ -3,8 +3,8 @@ services:
     name: bhartix07-agro-api
     runtime: node
     plan: free
-    buildCommand: npm ci && npm --prefix api ci
-    startCommand: npm --prefix api start
+    buildCommand: npm ci && npm --prefix api ci && npm --prefix client ci --include=dev && npm run build
+    startCommand: npm start
     healthCheckPath: /test
     envVars:
       - key: NODE_ENV
@@ -23,7 +23,7 @@ services:
   - type: web
     name: bhartix07-agro-web
     runtime: static
-    buildCommand: npm ci && npm run build
+    buildCommand: npm --prefix client ci --include=dev && npm --prefix client run build
     staticPublishPath: ./client/dist
     envVars:
       - key: VITE_API_URL

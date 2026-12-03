@@ -1,5 +1,6 @@
 const express=require('express');
 const app=express();
+const path=require('path');
 const cors=require('cors');
 const bodyParser=require('body-parser');
 const mongoose=require('mongoose');
@@ -26,6 +27,7 @@ const stripe = process.env.STRIPE_SECRET_KEY
 
 const {S3Client, PutObjectCommand} = require('@aws-sdk/client-s3');
 
+const clientDistPath = path.join(__dirname, '../client/dist');
 const mongoUrl = process.env.MONGO_URL;
 const jwtSecret = process.env.JWT_SECRET;
 const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:8000';
@@ -361,6 +363,17 @@ app.post('/payment', async (req, res) => {
   }
 
   res.json({ error, status });
+});
+
+app.use(express.static(clientDistPath));
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    return next();
+  }
+
+  res.sendFile(path.join(clientDistPath, 'index.html'), (error) => {
+    if (error) next(error);
+  });
 });
 
 async function startServer() {

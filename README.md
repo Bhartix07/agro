@@ -74,6 +74,18 @@ Set `GEMINI_API_KEY` to enable the agricultural AI assistant.
 6. `STRIPE_SECRET_KEY` is optional; add it privately to the API service only if
    payments are enabled.
 
+For one Render **Web Service** that serves both the React app and API at the
+same URL, use these service commands instead of the two-service Blueprint:
+
+```text
+Build Command: npm ci && npm --prefix api ci && npm --prefix client ci --include=dev && npm run build
+Start Command: npm start
+```
+
+Set `MONGO_URL`, `JWT_SECRET`, and `GEMINI_API_KEY` on that service. Leave
+`VITE_API_URL` unset for same-origin API requests, or set it to that service's
+own URL. The production client defaults API requests to the current origin.
+
 The API uses the local `api/uploads` folder for uploaded images. Render's
 default filesystem is temporary, so newly uploaded files are not guaranteed to
 persist across redeploys.
