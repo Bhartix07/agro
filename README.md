@@ -52,14 +52,27 @@ Set `GEMINI_API_KEY` to enable the agricultural AI assistant.
 
 ## Deploying to Render
 
-1. In Render, choose **New → Blueprint** and connect this repository. Render
-   reads `render.yaml` to create the API web service and static frontend.
-2. Provide `MONGO_URL` and `GEMINI_API_KEY` when prompted. Render generates
-   `JWT_SECRET`.
-3. If Render assigns different service URLs, update `FRONTEND_URL` on the API
-   and `VITE_API_URL` on the frontend to match, then redeploy both services.
-4. `STRIPE_SECRET_KEY` is optional and can be added to the API service to enable
-   payments.
+1. In Render, choose **New → Blueprint** and connect
+   `https://github.com/Bhartix07/agro`. Keep **Root Directory** blank: the
+   repository root contains `render.yaml` and the root `package.json`.
+2. Render reads `render.yaml` to create the API web service and static site.
+   The frontend build publishes `client/dist`; do not change the publish path
+   to `dist`.
+3. When prompted, set these private environment values on the API service:
+   - `MONGO_URL`: your MongoDB Atlas database connection URI.
+   - `GEMINI_API_KEY`: a key created in Google AI Studio. This is only used by
+     the API service; never put it in `client` variables, source files, or Git.
+   Render generates `JWT_SECRET`, and `GEMINI_MODEL` defaults to
+   `gemini-2.5-flash`.
+4. Ensure your MongoDB deployment permits connections from the Render API
+   service, following MongoDB Atlas network access guidance. Keep database
+   credentials private.
+5. The configured service URLs are
+   `https://bhartix07-agro-api.onrender.com` and
+   `https://bhartix07-agro-web.onrender.com`. If Render assigns different URLs,
+   update API `FRONTEND_URL` and frontend `VITE_API_URL`, then redeploy.
+6. `STRIPE_SECRET_KEY` is optional; add it privately to the API service only if
+   payments are enabled.
 
 The API uses the local `api/uploads` folder for uploaded images. Render's
 default filesystem is temporary, so newly uploaded files are not guaranteed to
