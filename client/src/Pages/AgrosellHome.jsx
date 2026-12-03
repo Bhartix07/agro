@@ -1,6 +1,7 @@
 import { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { UserContext } from '../UserContext.jsx';
+import FarmingAssistant from '../Components/FarmingAssistant.jsx';
 import wheat from '../assets/w.png';
 import './AgrosellHome.css';
 
@@ -42,7 +43,7 @@ export default function AgrosellHome() {
         </Link>
 
         <nav className="agrosell-nav" aria-label="Main navigation">
-          <a href="#marketplace">Marketplace</a>
+          <Link to="/vendor">Marketplace</Link>
           <a href="#how-it-works">How it works</a>
           <a href="#why-agrosell">Why Agrosell</a>
         </nav>
@@ -150,6 +151,8 @@ export default function AgrosellHome() {
           ))}
         </div>
       </section>
+
+      <FarmingAssistant />
 
       <section className="agrosell-cta">
         <div className="agrosell-cta-decoration" aria-hidden="true">

@@ -1,0 +1,38 @@
+.auth-panel {
+  width: min(100%, 400px);
+}
+
+.auth-form {
+  display: grid;
+  width: 100%;
+  gap: 12px;
+}
+
+.auth-form .auth-field {
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  border: 1px solid #d5e0d8;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.auth-form .auth-field:focus {
+  border-color: #3e815e;
+  outline: 2px solid #3e815e33;
+}
+
+.auth-form .auth-submit {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0 0;
+}
+
+.auth-form-footer {
+  margin: 0;
+  padding: 4px 0;
+  text-align: center;
+}

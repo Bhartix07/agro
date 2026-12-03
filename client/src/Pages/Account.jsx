@@ -22,10 +22,11 @@ import BookingsPage from "./BookingsPage.jsx";
 import BookingPage from "./BookingPage.jsx";
 import DashBoard from "../Components/DashBoard.jsx";
 import ProfileCard from "../Components/ProfileCard.jsx";
+import FarmingAssistant from "../Components/FarmingAssistant.jsx";
 
 export default function AccountPage() {
   const [redirect, setRedirect] = useState(null);
-  const { ready, user, setUser } = useContext(UserContext);
+  const { ready, user, setUser, profileError } = useContext(UserContext);
   let { subpage } = useParams();
   if (subpage === undefined) {
     subpage = "profile";
@@ -40,6 +41,10 @@ export default function AccountPage() {
 
   if (!ready) {
     return "Loading...";
+  }
+
+  if (profileError) {
+    return <p role="alert" className="p-4 text-red-700">{profileError}</p>;
   }
 
   if (ready && !user && !redirect) {
@@ -75,6 +80,7 @@ export default function AccountPage() {
         <div>
           {/* Logged in as {user.name} ({user.email})<br /> */}
 
+          <FarmingAssistant />
           {role === "vendor" && <DashBoard />}
          
         </div>

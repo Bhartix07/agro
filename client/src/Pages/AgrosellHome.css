@@ -95,6 +95,15 @@
 
 .agrosell-header-actions {
   gap: 20px;
+  flex: 0 0 auto;
+}
+
+.agrosell-signin {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
 }
 
 .agrosell-button {
@@ -205,9 +214,14 @@
 }
 
 .agrosell-text-link {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
   color: var(--agro-ink);
   font-size: 14px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .agrosell-text-link span {
@@ -778,16 +792,18 @@
   }
 
   .agrosell-header-actions {
-    gap: 12px;
+    gap: 8px;
   }
 
   .agrosell-signin {
+    min-height: 38px;
+    padding-inline: 5px;
     font-size: 12px;
   }
 
   .agrosell-button--small {
     min-height: 38px;
-    padding-inline: 13px;
+    padding-inline: 14px;
     font-size: 11px;
   }
 

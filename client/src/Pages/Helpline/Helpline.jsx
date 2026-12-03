@@ -27,4 +27,4 @@ const Helpline = memo(function Helpline(props = {}) {
 });
 
 const Memo = memo(Helpline);
-export default Helpline;
+export default Memo;

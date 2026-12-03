@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "dev": "npm --prefix client run dev",
+    "dev": "concurrently --kill-others-on-fail --names api,client \"npm --prefix api run dev\" \"npm --prefix client run dev\"",
     "build": "npm --prefix client run build",
     "lint": "npm --prefix client run lint",
     "preview": "npm --prefix client run preview"
@@ -23,5 +23,8 @@
     "multer": "^1.4.5-lts.1",
     "nodemon": "^3.0.1",
     "react-redux": "^9.1.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
   }
 }

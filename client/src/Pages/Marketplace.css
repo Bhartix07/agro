@@ -1,0 +1,255 @@
+.marketplace-page {
+  width: min(1120px, calc(100% - 48px));
+  margin: 24px auto 64px;
+  color: #1d3026;
+}
+
+.marketplace-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid #e7e9df;
+}
+
+.marketplace-eyebrow {
+  margin: 0 0 10px;
+  color: #39704e;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.marketplace-heading h1 {
+  margin: 0;
+  font-size: clamp(30px, 5vw, 46px);
+  letter-spacing: -.04em;
+  line-height: 1.1;
+}
+
+.marketplace-intro {
+  margin: 12px 0 0;
+  color: #68756c;
+  line-height: 1.6;
+}
+
+.marketplace-action {
+  display: inline-flex;
+  min-height: 44px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  border: 1px solid #245c3d;
+  border-radius: 999px;
+  background: #245c3d;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.marketplace-action:hover {
+  background: #173c2b;
+}
+
+.marketplace-search {
+  display: flex;
+  width: min(100%, 520px);
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0;
+  padding: 0 14px;
+  border: 1px solid #dfe6dc;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.marketplace-search svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: #718075;
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.marketplace-search input {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  color: #1d3026;
+  font: inherit;
+}
+
+.marketplace-message {
+  padding: 40px 16px;
+  color: #68756c;
+  text-align: center;
+}
+
+.marketplace-message--error {
+  color: #a52e28;
+}
+
+.marketplace-empty {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  padding: 36px 20px;
+  border: 1px dashed #cbd8cb;
+  border-radius: 20px;
+  background: #f7faf4;
+  text-align: center;
+}
+
+.marketplace-empty-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f0d7;
+  font-size: 25px;
+}
+
+.marketplace-empty h2 {
+  margin: 18px 0 8px;
+  font-size: 22px;
+}
+
+.marketplace-empty p {
+  max-width: 470px;
+  margin: 0 0 20px;
+  color: #68756c;
+  line-height: 1.6;
+}
+
+.marketplace-clear {
+  font: inherit;
+}
+
+.marketplace-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 22px;
+}
+
+.marketplace-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e7e9df;
+  border-radius: 16px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.marketplace-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px #173a2b14;
+}
+
+.marketplace-card-image,
+.marketplace-card-placeholder {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  place-items: center;
+  object-fit: cover;
+  background: #edf3e6;
+}
+
+.marketplace-card-placeholder {
+  font-size: 42px;
+}
+
+.marketplace-card-content {
+  padding: 16px;
+}
+
+.marketplace-card-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.marketplace-card-title h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.marketplace-card-title > span {
+  flex: 0 0 auto;
+  color: #245c3d;
+  font-weight: 750;
+}
+
+.marketplace-card-title small {
+  color: #68756c;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.marketplace-card-location,
+.marketplace-card-description {
+  margin: 8px 0 0;
+  color: #68756c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.marketplace-card-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .marketplace-page {
+    width: calc(100% - 32px);
+    margin-top: 12px;
+  }
+
+  .marketplace-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+    padding-block: 20px;
+  }
+
+  .marketplace-action {
+    min-height: 42px;
+  }
+
+  .marketplace-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+    gap: 14px;
+  }
+}
