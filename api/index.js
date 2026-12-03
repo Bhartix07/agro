@@ -55,11 +55,27 @@ mongoose.set('strictQuery', false);
 
 function getUserDataFromReq(req) {
   return new Promise((resolve, reject) => {
-    jwt.verify(req.cookies.token, jwtSecret, {}, async (err, userData) => {
-      if (err) throw err;
+    const token = req.cookies?.token;
+    if (!token) {
+      const error = new Error('Not authenticated');
+      error.name = 'AuthenticationError';
+      reject(error);
+      return;
+    }
+
+    jwt.verify(token, jwtSecret, {}, (err, userData) => {
+      if (err) {
+        reject(err);
+        return;
+      }
       resolve(userData);
     });
   });
+}
+
+function isAuthenticationError(error) {
+  return ['AuthenticationError', 'JsonWebTokenError', 'TokenExpiredError', 'NotBeforeError']
+    .includes(error?.name);
 }
 app.get('/test',(req,res)=>{
     res.send('Hello World');
@@ -281,25 +297,39 @@ app.get('/places', async (req,res) => {
 });
 
 app.post('/bookings', async (req, res) => {
-  const userData = await getUserDataFromReq(req);
-  const {
-    place,checkIn,checkOut,numberOfGuests,name,phone,price,
-  } = req.body;
-  Booking.create({
-    place,checkIn,checkOut,numberOfGuests,name,phone,price,
-    user:userData.id,
-  }).then((doc) => {
-    res.json(doc);
-  }).catch((err) => {
-    throw err;
-  });
+  try {
+    const userData = await getUserDataFromReq(req);
+    const {
+      place,checkIn,checkOut,numberOfGuests,name,phone,price,
+    } = req.body;
+    const booking = await Booking.create({
+      place,checkIn,checkOut,numberOfGuests,name,phone,price,
+      user:userData.id,
+    });
+    return res.json(booking);
+  } catch (error) {
+    if (isAuthenticationError(error)) {
+      return res.status(401).json({error: 'Not authenticated'});
+    }
+    console.error('Failed to create booking:', error.name || 'unknown error');
+    return res.status(500).json({error: 'Failed to create booking'});
+  }
 });
 
 
 
 app.get('/bookings', async (req,res) => {
-  const userData = await getUserDataFromReq(req);
-  res.json( await Booking.find({user:userData.id}).populate('place') );
+  try {
+    const userData = await getUserDataFromReq(req);
+    const bookings = await Booking.find({user:userData.id}).populate('place');
+    return res.json(bookings);
+  } catch (error) {
+    if (isAuthenticationError(error)) {
+      return res.status(401).json({error: 'Not authenticated'});
+    }
+    console.error('Failed to load bookings:', error.name || 'unknown error');
+    return res.status(500).json({error: 'Failed to load bookings'});
+  }
 });
 
 app.post('/payment', async (req, res) => {

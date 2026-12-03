@@ -12,7 +12,7 @@ export default function LoginPage() {
   const [redirect, setRedirect] = useState(false);
   const {setUser} = useContext(UserContext);
   const location = useLocation();
-  const role=localStorage.getItem('role');
+  const role = location.state?.role || localStorage.getItem('role');
   async function handleLoginSubmit(ev) {
     ev.preventDefault();
     try {
