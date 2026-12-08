@@ -77,6 +77,9 @@ Set `GEMINI_API_KEY` to enable the agricultural AI assistant.
 For one Render **Web Service** that serves both the React app and API at the
 same URL, use these service commands instead of the two-service Blueprint:
 
+Live Link:https://agrosell-marketplace.onrender.com
+
+
 ```text
 Build Command: npm ci && npm --prefix api ci && npm --prefix client ci --include=dev && npm run build
 Start Command: npm start
